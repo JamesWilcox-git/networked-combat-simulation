@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E8B038"/>
+    </marker>
+    <marker id="step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B737D"/>
+    </marker>
+  </defs>
+  <rect width="900" height="440" rx="10" fill="#111316"/>
+
+  <!-- client -->
+  <rect x="24" y="40" width="330" height="240" rx="6" fill="#171A1E" stroke="#2B3037"/>
+  <text x="40" y="66" font-size="12" letter-spacing="1.6" fill="#969EA8">CLIENT</text>
+  <g>
+    <rect x="40" y="80" width="298" height="50" rx="4" fill="#20242A" stroke="#353B43"/>
+    <text x="54" y="101" font-size="14" fill="#E2E6EB">Input</text>
+    <text x="54" y="119" font-size="11.5" fill="#969EA8">keyboard and mouse, gamepad, touch</text>
+    <rect x="40" y="148" width="298" height="50" rx="4" fill="#20242A" stroke="#353B43"/>
+    <text x="54" y="169" font-size="14" fill="#E2E6EB">Weapon controller</text>
+    <text x="54" y="187" font-size="11.5" fill="#969EA8">fires at once, sends Fire and Hits</text>
+    <rect x="40" y="216" width="298" height="50" rx="4" fill="#20242A" stroke="#353B43"/>
+    <text x="54" y="237" font-size="14" fill="#E2E6EB">Prediction and effects</text>
+    <text x="54" y="255" font-size="11.5" fill="#969EA8">tracers, recoil, hit feedback, HUD</text>
+    <line x1="189" y1="130" x2="189" y2="146" stroke="#6B737D" stroke-width="1.5" marker-end="url(#step)"/>
+    <line x1="189" y1="198" x2="189" y2="214" stroke="#6B737D" stroke-width="1.5" marker-end="url(#step)"/>
+  </g>
+
+  <!-- server -->
+  <rect x="546" y="40" width="330" height="240" rx="6" fill="#171A1E" stroke="#2B3037"/>
+  <text x="562" y="66" font-size="12" letter-spacing="1.6" fill="#969EA8">SERVER (AUTHORITATIVE)</text>
+  <g>
+    <rect x="562" y="80" width="298" height="50" rx="4" fill="#20242A" stroke="#353B43"/>
+    <text x="576" y="101" font-size="14" fill="#E2E6EB">Request gates</text>
+    <text x="576" y="119" font-size="11.5" fill="#969EA8">per-player budget, throttle, state</text>
+    <rect x="562" y="148" width="298" height="50" rx="4" fill="#20242A" stroke="#E8B038" stroke-opacity="0.55"/>
+    <text x="576" y="169" font-size="14" fill="#E2E6EB">Shot validation</text>
+    <text x="576" y="187" font-size="11.5" fill="#969EA8">rate, origin, spread, hits on 0.5 s of poses</text>
+    <rect x="562" y="216" width="298" height="50" rx="4" fill="#20242A" stroke="#353B43"/>
+    <text x="576" y="237" font-size="14" fill="#E2E6EB">Damage and state</text>
+    <text x="576" y="255" font-size="11.5" fill="#969EA8">health, kills, downed, vehicles</text>
+    <line x1="711" y1="130" x2="711" y2="146" stroke="#6B737D" stroke-width="1.5" marker-end="url(#step)"/>
+    <line x1="711" y1="198" x2="711" y2="214" stroke="#6B737D" stroke-width="1.5" marker-end="url(#step)"/>
+  </g>
+
+  <!-- network -->
+  <polyline points="338,173 450,173 450,105 558,105" fill="none" stroke="#E8B038" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="394" y="164" font-size="12" fill="#E8B038" text-anchor="middle">Fire / Hits</text>
+  <line x1="562" y1="241" x2="342" y2="241" stroke="#E8B038" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="450" y="232" font-size="12" fill="#E8B038" text-anchor="middle">confirms, replicated effects</text>
+
+  <!-- shared -->
+  <line x1="189" y1="280" x2="189" y2="310" stroke="#6B737D" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="711" y1="280" x2="711" y2="310" stroke="#6B737D" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="24" y="310" width="852" height="110" rx="6" fill="#171A1E" stroke="#2B3037"/>
+  <text x="40" y="336" font-size="12" letter-spacing="1.6" fill="#969EA8">SHARED: THE SAME CODE ON CLIENT AND SERVER</text>
+  <g>
+    <rect x="40" y="350" width="198" height="54" rx="4" fill="#20242A" stroke="#353B43"/>
+    <text x="54" y="372" font-size="14" fill="#E2E6EB">Seeded spread</text>
+    <text x="54" y="391" font-size="11.5" fill="#969EA8">one direction on both sides</text>
+    <rect x="250" y="350" width="198" height="54" rx="4" fill="#20242A" stroke="#353B43"/>
+    <text x="264" y="372" font-size="14" fill="#E2E6EB">Ballistics</text>
+    <text x="264" y="391" font-size="11.5" fill="#969EA8">closed-form bullet arcs</text>
+    <rect x="460" y="350" width="198" height="54" rx="4" fill="#20242A" stroke="#353B43"/>
+    <text x="474" y="372" font-size="14" fill="#E2E6EB">Grenade flight</text>
+    <text x="474" y="391" font-size="11.5" fill="#969EA8">fixed 120 Hz steps</text>
+    <rect x="670" y="350" width="190" height="54" rx="4" fill="#20242A" stroke="#353B43"/>
+    <text x="684" y="372" font-size="14" fill="#E2E6EB">Damage falloff</text>
+    <text x="684" y="391" font-size="11.5" fill="#969EA8">by range and body part</text>
+  </g>
+</svg>
