@@ -15,6 +15,9 @@ Server-authoritative first-person combat for Roblox, written in Luau.
 <p align="center"><img src="media/gameplay-sniper.gif" width="720" alt="Scoped .50 cal shot on a target dummy at 300 studs"></p>
 <p align="center"><sub>.50 cal at 300 studs: scoped shot, server-confirmed hit, ragdoll.</sub></p>
 
+<p align="center"><img src="media/gameplay-napalm-minigun.webp" width="720" alt="Napalm run called in with the designator, then the minigun"></p>
+<p align="center"><sub>Napalm run marked with the designator, then the minigun from the armory wall.</sub></p>
+
 ## Arsenal
 
 <p align="center">
