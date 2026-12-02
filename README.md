@@ -57,21 +57,40 @@ The full source is private. These files are from it, unchanged apart from commen
 
 ## How it was built
 
-I led the project as system designer and technical lead. The implementation was done by a team of AI coding agents
-(Claude) that I organised and directed the way a lead runs an engineering team.
+I led the project as system designer and technical lead, and set up the workflow that built it: a team of AI coding
+agents (Claude) working in parallel on one codebase and one live Studio place.
 
-- **Architecture:** I set the system's shape: server-authoritative, game-agnostic, configured per game by profile,
-  with every rule enforced on the server.
-- **Team and interfaces:** I split the work into seven roles with clear ownership: integration and review, gameplay
-  code, 3D modelling and animation, optics, visual effects, game feel, and UI. Roles handed work to each other through
-  written interface contracts: asset formats, the client-server protocol and the effects kit.
-- **Requirements:** I set the requirements for every feature, from shot validation and the downed and revive rules to
-  recoil that never moves the aim, and the art direction for every weapon.
-- **Test and evaluation:** I playtested every build, logged what was wrong, and turned each round of notes into the
-  next round of work. Nothing shipped without my sign-off.
-- **Verification:** every change had to pass the full automated suite (about 3,000 checks) in Studio, and new art had
-  to pass a look-alike check and a visual review before import.
-- **Output:** 339 commits, about 81,000 lines of Luau, and 42,000 lines of Python tooling including 127 Blender build
-  scripts, for 56 weapons, gadgets, call-ins and vehicles.
+**The team**
+
+- Seven agents with fixed roles: a lead for planning, review and integration, plus gameplay scripting, 3D modelling
+  and animation, optics, visual effects, game feel, and UI.
+- Each role owned specific folders in the repo and in the Studio place, and nothing else. Work crossed between roles
+  only through written interface contracts: asset formats, the client-server protocol and the effects kit.
+- Agents reported to the lead, not to me. The lead turned my direction into tasks, routed hand-offs, reviewed the
+  work and brought me only the decisions that were mine to make.
+
+**The rules it ran on**
+
+- **One path to the main branch:** specialists never touched git. The lead committed everything, from a frozen
+  snapshot of exactly what had been tested.
+- **One path into the game:** every sync replaced the code in the place, ran all 59 test suites and parse-checked
+  every script. One failure stopped it.
+- **A shared place kept clean:** test objects lived in temporary per-agent folders and were cleared after every run,
+  and nobody saved while another agent held a save lock.
+- **Art gates:** no model was imported until it passed a gap check for floating parts and the lead approved a capture
+  sheet from the angles a player sees it.
+- **Human in the loop:** agents never entered play mode. I ran every playtest, and my notes became the next round of
+  tasks.
+- **Decisions that stick:** every correction I made became a standing written rule in the agents' shared memory, so a
+  decision made once held in every later session.
+
+**My part**
+
+- Architecture: server-authoritative, game-agnostic, configured per game by profile.
+- Requirements for every feature, and the art direction for every weapon.
+- Test and evaluation: I playtested every build and signed off what shipped.
+
+**Output:** 339 commits, about 81,000 lines of Luau, and 42,000 lines of Python tooling including 127 Blender build
+scripts, for 56 weapons, gadgets, call-ins and vehicles.
 
 **Tools:** Luau, Roblox Studio, Rojo, Blender (Python), Python with NumPy and Pillow, Claude Code.
