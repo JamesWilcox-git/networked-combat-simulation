@@ -57,20 +57,25 @@ The full source is private. These files are from it, unchanged apart from commen
 
 ## How it was built
 
-I led the project as system designer and technical lead. The implementation was done by a team of AI coding agents
-(Claude) that I organised and directed the way a lead runs an engineering team.
+I led the project as system designer and technical lead. Implementation was done by a team of AI coding agents
+(Claude) that I structured and directed as an engineering team.
 
-- **Architecture:** I set the system's shape: server-authoritative, game-agnostic, configured per game by profile,
-  with every rule enforced on the server.
-- **Team and interfaces:** I split the work into seven roles with clear ownership: integration and review, gameplay
-  code, 3D modelling and animation, optics, visual effects, game feel, and UI. Roles handed work to each other through
-  written interface contracts: asset formats, the client-server protocol and the effects kit.
-- **Requirements:** I set the requirements for every feature, from shot validation and the downed and revive rules to
-  recoil that never moves the aim, and the art direction for every weapon.
-- **Test and evaluation:** I playtested every build, logged what was wrong, and turned each round of notes into the
-  next round of work. Nothing shipped without my sign-off.
-- **Verification:** every change had to pass the full automated suite (about 3,000 checks) in Studio, and new art had
-  to pass a look-alike check and a visual review before import.
+- **Architecture:** a server-authoritative client-server model with client-side prediction and lag-compensated hit
+  validation. Spread, ballistics and grenade flight are deterministic shared code, so client and server compute the
+  same result without trusting client state. The core is game-agnostic, configured per title through config profiles
+  and a versioned API.
+- **Team and interfaces:** I decomposed the work into seven roles with exclusive ownership of their source and asset
+  paths: integration and review, gameplay, 3D modelling and animation, optics, visual effects, game feel, and UI.
+  Roles integrated through written interface contracts: the asset schema (rig attachments, animation markers), the
+  client-server request protocol and a data-driven effects kit.
+- **Requirements:** I specified each feature's behaviour and acceptance criteria, from server-side hit validation to
+  the downed and revive state rules and recoil modelled as spread bloom rather than aim movement, plus the art
+  direction for every weapon.
+- **Test and evaluation:** human-in-the-loop playtesting of every build. Findings were logged as defects and tuning
+  changes and fed into the next iteration, and nothing shipped without my sign-off.
+- **Verification:** every integration was gated on about 3,000 automated checks across 59 suites, script parse checks
+  and server and client performance budgets. New art was gated on silhouette-overlap and colour-distance checks plus a
+  visual review before import.
 - **Output:** 339 commits, about 81,000 lines of Luau, and 42,000 lines of Python tooling including 127 Blender build
   scripts, for 56 weapons, gadgets, call-ins and vehicles.
 
