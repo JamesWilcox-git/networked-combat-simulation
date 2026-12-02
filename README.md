@@ -54,8 +54,18 @@ The full source is private. These files are from it, unchanged apart from commen
 
 ## How it was built
 
-I designed the system, set its direction, playtested every build and decided what shipped. The code and art were
-written by AI coding agents (Claude) working in separate roles: gameplay code, 3D models and animation, effects, and
-UI, with a lead agent reviewing their work. Nothing was merged without passing the full test suite in Studio.
+I built this in 17 days by running a team of AI agents (Claude) the way a studio runs its departments. I set the
+design, playtested every build and had the final say on what shipped.
 
-**Tools:** Luau, Roblox Studio, Rojo, Blender (Python), Python with NumPy and Pillow.
+- **Seven roles in parallel:** a lead for planning, code review and integration, plus gameplay scripting, 3D modelling
+  and animation, optics, visual effects, game feel, and UI. Each role owned its own files and its own part of the
+  game, and handed work to the others through written contracts: asset formats, the client-server protocol and the
+  effects kit.
+- **Playtest loop:** my notes from each playtest became the next round of work, split into tasks by the lead and
+  checked in Studio before I played it again.
+- **Quality gates:** nothing reached the game without passing the full test suite. New art also had to pass the
+  silhouette look-alike check and a visual review before it was imported.
+- **Output:** 339 commits, about 81,000 lines of Luau, and 42,000 lines of Python tooling including 127 Blender build
+  scripts, for 56 weapons, gadgets, call-ins and vehicles.
+
+**Tools:** Luau, Roblox Studio, Rojo, Blender (Python), Python with NumPy and Pillow, Claude Code.
