@@ -77,3 +77,14 @@ rebuilt only when a character spawns or leaves.
   stops the sync.
 - Tests that need objects in the world build them under a temporary folder and remove them in a protected cleanup,
   so a test never leaves anything in the place.
+
+## Asset pipeline
+
+- Weapons, vehicles and their animations are built by Python scripts in Blender: geometry, pixel-art texture atlases
+  at 16 texels per stud, and first- and third-person animation clips.
+- An exporter writes meshes, rigs, clips and atlases. A Studio importer loads them over a local HTTP server, uploads
+  the textures and builds the in-game models. Uploads are keyed by a content hash, so only changed images upload
+  again.
+- Checks run on the exports. The silhouette lineup scores every pair of weapons in a class by silhouette overlap and
+  colour distance, so no two guns read alike ([build_lineup.py](../samples/tools/build_lineup.py)).
+- HUD icons, menu renders and the images in this repo are rendered from the same exports.
