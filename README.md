@@ -57,17 +57,20 @@ The full source is private. These files are from it, unchanged apart from commen
 
 ## How it was built
 
-I built this by running a team of AI agents (Claude) the way a studio runs its departments. I set the design,
-playtested every build and had the final say on what shipped.
+I led the project as system designer and technical lead. The implementation was done by a team of AI coding agents
+(Claude) that I organised and directed the way a lead runs an engineering team.
 
-- **Seven roles in parallel:** a lead for planning, code review and integration, plus gameplay scripting, 3D modelling
-  and animation, optics, visual effects, game feel, and UI. Each role owned its own files and its own part of the
-  game, and handed work to the others through written contracts: asset formats, the client-server protocol and the
-  effects kit.
-- **Playtest loop:** my notes from each playtest became the next round of work, split into tasks by the lead and
-  checked in Studio before I played it again.
-- **Quality gates:** nothing reached the game without passing the full test suite. New art also had to pass the
-  silhouette look-alike check and a visual review before it was imported.
+- **Architecture:** I set the system's shape: server-authoritative, game-agnostic, configured per game by profile,
+  with every rule enforced on the server.
+- **Team and interfaces:** I split the work into seven roles with clear ownership: integration and review, gameplay
+  code, 3D modelling and animation, optics, visual effects, game feel, and UI. Roles handed work to each other through
+  written interface contracts: asset formats, the client-server protocol and the effects kit.
+- **Requirements:** I set the requirements for every feature, from shot validation and the downed and revive rules to
+  recoil that never moves the aim, and the art direction for every weapon.
+- **Test and evaluation:** I playtested every build, logged what was wrong, and turned each round of notes into the
+  next round of work. Nothing shipped without my sign-off.
+- **Verification:** every change had to pass the full automated suite (about 3,000 checks) in Studio, and new art had
+  to pass a look-alike check and a visual review before import.
 - **Output:** 339 commits, about 81,000 lines of Luau, and 42,000 lines of Python tooling including 127 Blender build
   scripts, for 56 weapons, gadgets, call-ins and vehicles.
 
