@@ -10,6 +10,11 @@ Server-authoritative first-person combat for Roblox, written in Luau.
 - 56 weapons, gadgets, call-ins and vehicles, built by a scripted Blender pipeline.
 - About 3,000 automated checks in 59 suites, plus server and client performance benches.
 
+## Gameplay
+
+<p align="center"><img src="media/gameplay-sniper.gif" width="720" alt="Scoped .50 cal shot on a target dummy at 300 studs"></p>
+<p align="center"><sub>.50 cal at 300 studs: scoped shot, server-confirmed hit, ragdoll.</sub></p>
+
 ## Arsenal
 
 <p align="center">
