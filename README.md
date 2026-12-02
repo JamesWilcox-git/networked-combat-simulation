@@ -83,3 +83,8 @@ before being shipped.
   scripts, for 56 weapons, gadgets, call-ins and vehicles.
 
 **Tools:** Luau, Roblox Studio, Rojo, Blender (Python), Python with NumPy and Pillow, Claude Code.
+
+## More work
+
+[Voxel Engine](https://github.com/JamesWilcox-git/Voxel-Engine): a streamed, server-authoritative voxel engine for
+Roblox, with worker-thread generation, baked block meshes and a quadtree far-terrain renderer.
