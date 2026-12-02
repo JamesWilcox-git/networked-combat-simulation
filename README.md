@@ -65,3 +65,11 @@ The full source is private. These files are from it, unchanged apart from commen
 | [HitHighlight.lua](samples/client/HitHighlight.lua) | A hit highlight whose strength follows recent damage |
 | [BulletSelfTest.lua](samples/tests/BulletSelfTest.lua) | Client frame stepping against the server's closed form, and the claim rules |
 | [build_lineup.py](samples/tools/build_lineup.py) | Silhouette and colour look-alike scoring for the art pipeline |
+
+## How it was built
+
+I designed the system, set its direction, playtested every build and decided what shipped. The code and art were
+written by AI coding agents (Claude) working in separate roles: gameplay code, 3D models and animation, effects, and
+UI, with a lead agent reviewing their work. Nothing was merged without passing the full test suite in Studio.
+
+**Tools:** Luau, Roblox Studio, Rojo, Blender (Python), Python with NumPy and Pillow.
