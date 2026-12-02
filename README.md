@@ -57,8 +57,11 @@ The full source is private. These files are from it, unchanged apart from commen
 
 ## How it was built
 
-I led the project as system designer and technical lead. Implementation was done by a team of AI coding agents
-(Claude) that I structured and directed as an engineering team.
+I built this project in Roblox Studio using a multi-agent architecture where six worker agents reported to a lead
+agent that handed out tasks from an implementation plan I devised. The agents followed a specialized set of rules for
+Roblox development, used custom skills I designed for modeling and animation, and communicated with Studio via an MCP
+server. Each completed feature was tracked via Git, and ran through a test suite as well as human-in-the-loop testing
+before being shipped.
 
 - **Architecture:** a server-authoritative client-server model with client-side prediction and lag-compensated hit
   validation. Spread, ballistics and grenade flight are deterministic shared code, so client and server compute the
