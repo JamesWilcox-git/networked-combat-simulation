@@ -23,3 +23,20 @@ system is tied to one game's map, teams or rules.
   state blocks (seated in a vehicle, downed, placing a deployable), then its handler.
 - The server confirms results to the shooter (hit, damage, kill) and replicates effects to everyone else. Observers
   draw other players' shots with the same shared maths, so tracers line up with what the server decided.
+
+## Shot validation
+
+The client fires immediately and draws its own effects. The server decides what happened.
+
+1. **Rate.** A token bucket refilling at 1.1x the weapon's fire rate absorbs network jitter without allowing
+   faster fire.
+2. **Origin.** A shot has to start near the shooter's character, allowing for the fastest legal movement.
+3. **Spread.** The server gives each equipped weapon a random seed. Shot *n*'s offset inside the cone is a pure
+   function of (seed, *n*) ([Spread.lua](../samples/shared/Spread.lua)), so the server rebuilds the direction instead
+   of trusting it, and the claimed cone must be at least the server's own floor for that weapon and movement.
+4. **Hits.** A claimed hit is accepted only if the server's own ray enters the claimed body part in one of the
+   target's recorded poses from the last 0.5 s (lag compensation), with no world geometry in between. The hit point,
+   distance and headshot come from the server's ray, never from the claim.
+5. **Ballistic rounds.** Rounds fly a closed-form arc ([Bullet.lua](../samples/shared/Bullet.lua)). The client
+   claims (shot, pellet, part, flight time). The server rebuilds the arc point at that time, checks the timing is
+   physically possible, checks the target's recorded pose lies on the arc, and traces the arc for walls.
