@@ -55,3 +55,16 @@ Anything both sides need to agree on is computed by shared pure functions, not e
   state at the same flight time.
 - **Feedback springs:** each step solves the damped spring exactly, so there is no integrator drift at any frame rate
   ([Springs.lua](../samples/client/Springs.lua)).
+
+## Performance
+
+Two benches run with every test pass and fail when a budget is exceeded.
+
+- **Server:** 24 and 32 players over 8 s of 60 Hz frames: a crowd with a quarter of it downed, four vehicles driving,
+  a mounted gunner firing into the crowd, three air strikes landing and four smoke screens. Every server step is
+  timed.
+- **Client:** one client in a 32-player fight with everyone else's shots arriving at 220 per second. The HUD and each
+  effect layer are timed separately.
+
+Hot paths avoid allocation. The pose history is a fixed ring buffer per character, and raycast filters are cached and
+rebuilt only when a character spawns or leaves.
