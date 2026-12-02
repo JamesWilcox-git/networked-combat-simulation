@@ -40,3 +40,18 @@ The client fires immediately and draws its own effects. The server decides what 
 5. **Ballistic rounds.** Rounds fly a closed-form arc ([Bullet.lua](../samples/shared/Bullet.lua)). The client
    claims (shot, pellet, part, flight time). The server rebuilds the arc point at that time, checks the timing is
    physically possible, checks the target's recorded pose lies on the arc, and traces the arc for walls.
+
+## Deterministic simulation
+
+Anything both sides need to agree on is computed by shared pure functions, not engine physics.
+
+- **Spread and shotgun patterns:** an integer hash on (seed, shot, pellet). The 32-bit multiply is split into 16-bit
+  halves so it stays exact in double precision.
+- **Bullets:** a closed-form arc, so the shooter, observers and server trace the same curve at any frame rate. The
+  self-test steps a round at random frame lengths and checks the client's hit point is within 0.02 studs of the
+  server's ([BulletSelfTest.lua](../samples/tests/BulletSelfTest.lua)).
+- **Grenades:** fixed 120 Hz steps with sphere casts, restitution, friction and rolling
+  ([GrenadeSim.lua](../samples/shared/GrenadeSim.lua)). The server's grenade and every client's copy reach the same
+  state at the same flight time.
+- **Feedback springs:** each step solves the damped spring exactly, so there is no integrator drift at any frame rate
+  ([Springs.lua](../samples/client/Springs.lua)).
