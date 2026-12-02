@@ -51,3 +51,17 @@ flowchart LR
 
 Shot validation, the deterministic simulation, the performance benches, the tests and the asset pipeline are covered
 in [docs/architecture.md](docs/architecture.md).
+
+## Code samples
+
+The full source is private. These files are from it, unchanged apart from comments.
+
+| File | What it shows |
+| --- | --- |
+| [Spread.lua](samples/shared/Spread.lua) | Seeded spread and shotgun patterns, identical on client and server |
+| [Bullet.lua](samples/shared/Bullet.lua) | Closed-form bullet arcs and the server's hit-claim checks |
+| [GrenadeSim.lua](samples/shared/GrenadeSim.lua) | Fixed-step grenade flight with bounces, friction and rolling |
+| [Springs.lua](samples/client/Springs.lua) | Exact damped springs for camera and HUD motion |
+| [HitHighlight.lua](samples/client/HitHighlight.lua) | A hit highlight whose strength follows recent damage |
+| [BulletSelfTest.lua](samples/tests/BulletSelfTest.lua) | Client frame stepping against the server's closed form, and the claim rules |
+| [build_lineup.py](samples/tools/build_lineup.py) | Silhouette and colour look-alike scoring for the art pipeline |
