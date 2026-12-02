@@ -25,3 +25,29 @@ Server-authoritative first-person combat for Roblox, written in Luau.
 </p>
 
 ![Arsenal](media/arsenal.png)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Client
+        Input --> Weapon[Weapon controller]
+        Weapon --> Fx[Prediction and effects]
+    end
+    subgraph Shared
+        Sim[Spread, ballistics, grenade flight]
+    end
+    subgraph Server
+        Gates[Budget, throttle, state gates] --> Validate[Shot validation]
+        Validate --> History[(Pose history, 0.5 s)]
+        Validate --> Damage
+    end
+    Weapon -- Fire / Hits --> Gates
+    Damage -- confirms --> Fx
+    Damage -- replicated effects --> Others[Other clients]
+    Weapon -.-> Sim
+    Validate -.-> Sim
+```
+
+Shot validation, the deterministic simulation, the performance benches, the tests and the asset pipeline are covered
+in [docs/architecture.md](docs/architecture.md).
