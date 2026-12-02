@@ -68,3 +68,12 @@ Two benches run with every test pass and fail when a budget is exceeded.
 
 Hot paths avoid allocation. The pose history is a fixed ring buffer per character, and raycast filters are cached and
 rebuilt only when a character spawns or leaves.
+
+## Testing
+
+- About 3,000 checks in 59 suites run inside Roblox Studio in edit mode, with no play session: game rules,
+  simulation, validation, UI layout, asset contracts and the benches.
+- Each sync to the test place replaces the code, runs every suite and parse-checks every script. One failing check
+  stops the sync.
+- Tests that need objects in the world build them under a temporary folder and remove them in a protected cleanup,
+  so a test never leaves anything in the place.
