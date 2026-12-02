@@ -54,8 +54,8 @@ The full source is private. These files are from it, unchanged apart from commen
 
 ## How it was built
 
-I built this in 17 days by running a team of AI agents (Claude) the way a studio runs its departments. I set the
-design, playtested every build and had the final say on what shipped.
+I built this by running a team of AI agents (Claude) the way a studio runs its departments. I set the design,
+playtested every build and had the final say on what shipped.
 
 - **Seven roles in parallel:** a lead for planning, code review and integration, plus gameplay scripting, 3D modelling
   and animation, optics, visual effects, game feel, and UI. Each role owned its own files and its own part of the
